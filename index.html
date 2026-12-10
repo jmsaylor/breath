@@ -1,159 +1,746 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Breath Coach</title>
-<style>
-    body {
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        line-height: 1.6;
-        color: #333;
-        max-width: 800px;
-        margin: 0 auto;
-        padding: 20px;
-        background-color: #f9fbf9;
-    }
-    h1, h2, h3 {
-        color: #2c5e3b;
-    }
-    .tabs {
-        display: flex;
-        border-bottom: 2px solid #2c5e3b;
-        margin-bottom: 20px;
-    }
-    .tab-button {
-        background-color: transparent;
-        border: none;
-        outline: none;
-        cursor: pointer;
-        padding: 10px 20px;
-        font-size: 16px;
-        font-weight: bold;
-        color: #555;
-        transition: 0.3s;
-    }
-    .tab-button:hover {
-        background-color: #e3ede6;
-    }
-    .tab-button.active {
-        background-color: #2c5e3b;
-        color: white;
-        border-radius: 5px 5px 0 0;
-    }
-    .tab-content {
-        display: none;
-        padding: 20px;
-        background: white;
-        border-radius: 0 0 5px 5px;
-        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-    }
-    .tab-content.active {
-        display: block;
-    }
-    ul {
-        padding-left: 20px;
-    }
-    li {
-        margin-bottom: 10px;
-    }
-    /* New Contact Layout Styles */
-    .contact-wrapper {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 30px;
-        align-items: center;
-        margin-top: 20px;
-        padding-top: 20px;
-        border-top: 1px solid #e3ede6;
-    }
-    .contact-info {
-        flex: 1;
-        min-width: 250px;
-    }
-    .qr-card {
-        background: #f9fbf9;
-        border: 2px solid #2c5e3b;
-        padding: 15px;
-        border-radius: 8px;
-        text-align: center;
-        box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-    }
-    .qr-card img {
-        max-width: 150px;
-        border-radius: 4px;
-    }
-    .qr-card p {
-        margin: 10px 0 0 0;
-        font-size: 14px;
-        color: #2c5e3b;
-        font-weight: bold;
-    }
-</style>
-</head>
-<body>
-
-    <h1>Return to the Breath</h1>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>John Saylor | Somatic Breathwork &amp; Nervous System Coach</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Cormorant Garamond for grounded editorial warmth -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     
-    <div class="tabs">
-        <button class="tab-button active" onclick="openTab(event, 'About')">About</button>
-        <button class="tab-button" onclick="openTab(event, 'Course')">6-Week Course</button>
-        <button class="tab-button" onclick="openTab(event, 'Contact')">Contact</button>
-    </div>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                    },
+                    colors: {
+                        sand: {
+                            50: '#FAF8F5',
+                            100: '#F4EFE8',
+                            200: '#E8DFD1',
+                            300: '#D5C6B0',
+                        },
+                        forest: {
+                            700: '#2E473B',
+                            800: '#22362C',
+                            900: '#17261E',
+                        },
+                        terracotta: {
+                            500: '#C46D4E',
+                            600: '#A8563A',
+                            700: '#8B432B',
+                        },
+                        charcoal: {
+                            800: '#2B2B28',
+                            900: '#1C1C1A',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-sand-50 text-charcoal-800 font-sans antialiased selection:bg-forest-800 selection:text-sand-50">
 
-    <div id="About" class="tab-content active">
-        <h2>My Journey</h2>
-        <p>For years, I reached for nicotine whenever I felt stressed, overwhelmed, or needed a quick escape. Using breathwork, I was able to transform myself and return to a happy, healthy person.</p>
-        <p>There's no question that a mix of Eastern and Western medicine helped me get to where I am today. Though, the practice of breathwork helped me do two specific things: to discover my inner child and to change my emotional patterning. Having had such intense personal experiences with the power of breath, both soft and hard approaches, I dove into the world of pulmonauts, scientists, and shaman who opened this mode of healing to me. Now, as I complete my certification with the Yoga Society of San Francisco, I am dedicated to helping others navigate this same transformation.</p>
-    </div>
+    <!-- Sticky Responsive Navigation -->
+    <header class="sticky top-0 z-50 bg-sand-50/90 backdrop-blur-md border-b border-sand-200/80 transition-all">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand / Name -->
+                <a href="#top" class="flex items-center space-x-3 group">
+                    <span class="w-9 h-9 rounded-full bg-forest-800 text-sand-50 flex items-center justify-center font-serif text-xl font-semibold tracking-wider group-hover:bg-terracotta-600 transition-colors">
+                        JS
+                    </span>
+                    <div>
+                        <span class="block font-serif text-xl sm:text-2xl font-semibold text-charcoal-900 tracking-tight leading-none">John Saylor</span>
+                        <span class="block text-[11px] uppercase tracking-[0.2em] text-forest-700 font-medium mt-0.5">Somatic Breathwork</span>
+                    </div>
+                </a>
 
-    <div id="Course" class="tab-content">
-        <h2>Reclaim the Breath: Breaking the Nicotine Loop & Reconnecting Within [cite: 34]</h2>
-        <p><strong>Format:</strong> 6 weekly 60-minute sessions (virtual or in-person), daily self-practice tracking, and direct text/voice support for acute cravings.</p>
-        
-        <h3>Program Outline</h3>
-        <ul>
-            <li><strong>Week 1:</strong> Basics - Strengthening & Stretching Exercises. Identifying breath patterns and muscle weaknesses and vulnerabilities. Education on air & respiratory system</li>
-            <li><strong>Week 2:</strong> Tri-diaphragmic breathing - Palpation exercises. Natural breathing. J-shape posture. Education on the nose. Notice when holding the breath.</li>
-            <li><strong>Week 3:</strong> Resonance - Exploring the power of breath/HR/BP feedback nexus. Education on circulatory system</li>
-            <li><strong>Week 4:</strong> Inquiry - Discharging stored emotional tension and physical holding patterns[cite: 44].</li>
-            <li><strong>Week 5:</strong> Healing - Education on nervous system.</li>
-            <li><strong>Week 6:</strong> Sustainable Autonomy & Integration - Maintaing higher vibrational states.</li>
-        </ul>
-    </div>
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-charcoal-800">
+                    <a href="#pillars" class="hover:text-terracotta-600 transition-colors py-2">Core Focus</a>
+                    <a href="#journey" class="hover:text-terracotta-600 transition-colors py-2">My Journey</a>
+                    <a href="#gallery" class="hover:text-terracotta-600 transition-colors py-2">Practice &amp; Spaces</a>
+                    <a href="#offerings" class="hover:text-terracotta-600 transition-colors py-2">Work Together</a>
+                    <a href="#contact" class="px-5 py-2.5 rounded-full bg-forest-800 text-sand-50 hover:bg-forest-700 transition-all shadow-sm">
+                        Book a Discovery Call
+                    </a>
+                </nav>
 
-    <div id="Contact" class="tab-content">
-        <p>I am currently opening up 3 beta client spots for my 6-week personalized 1:1 journey.</p>
-        
-        <div class="contact-wrapper">
-            <div class="contact-info">
-                <p><strong>Email:</strong> johnmsaylor@icloud.com</p>
-                <p><strong>Instagram:</strong> @returntobreath.john</p>
-            </div>
-            
-            <div class="qr-card">
-                <img src="image-1.jpg" alt="WhatsApp Contact QR Code" />
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-3 rounded-xl text-charcoal-900 hover:bg-sand-200/60 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
             </div>
         </div>
-    </div>
 
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-sand-100 border-b border-sand-200 px-4 pt-2 pb-6 space-y-2">
+            <a href="#pillars" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal-900 hover:bg-sand-200/70">Core Focus</a>
+            <a href="#journey" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal-900 hover:bg-sand-200/70">My Journey</a>
+            <a href="#gallery" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal-900 hover:bg-sand-200/70">Practice &amp; Spaces</a>
+            <a href="#offerings" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal-900 hover:bg-sand-200/70">Work Together</a>
+            <div class="pt-2 px-2">
+                <a href="#contact" class="mobile-link block w-full text-center px-5 py-3.5 rounded-full bg-forest-800 text-sand-50 font-medium shadow-sm">
+                    Book a Discovery Call
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- Hero Section -->
+        <section class="relative pt-12 pb-20 lg:pt-20 lg:pb-28 overflow-hidden">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                    
+                    <!-- Hero Left Content -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-sand-200/80 text-forest-800 text-xs font-semibold tracking-wider uppercase">
+                            <span class="w-2 h-2 rounded-full bg-terracotta-500"></span>
+                            <span>Watch Hill, Rhode Island &bull; Practicing Internationally in Italy</span>
+                        </div>
+
+                        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-charcoal-900 leading-[1.12] tracking-tight">
+                            Reclaim your nervous system. Release addiction. Restore conscious health.
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-charcoal-800/90 leading-relaxed max-w-2xl font-light">
+                            I am <strong class="font-medium text-charcoal-900">John Saylor</strong>, a Somatic Breathwork Coach guiding individuals out of compulsive cycles and stress-driven habits. Through intentional, structured breathwork, we address the physiological roots of cravings, support sustainable weight loss, and rebuild deep mind-body awareness.
+                        </p>
+
+                        <div class="pt-3 flex flex-col sm:flex-row gap-4">
+                            <a href="#contact" class="px-7 py-4 rounded-full bg-forest-800 text-sand-50 font-medium text-center hover:bg-forest-700 transition-all shadow-md hover:shadow-lg">
+                                Schedule Your Free Discovery Call
+                            </a>
+                            <a href="#journey" class="px-7 py-4 rounded-full bg-sand-200/80 text-charcoal-900 font-medium text-center hover:bg-sand-300/70 transition-all">
+                                Read My Personal Story
+                            </a>
+                        </div>
+
+                        <!-- Quick Trust / Practice Indicators -->
+                        <div class="pt-6 border-t border-sand-200 grid grid-cols-3 gap-4 max-w-lg">
+                            <div>
+                                <p class="font-serif text-2xl font-semibold text-forest-800">Nervous System</p>
+                                <p class="text-xs text-charcoal-800/75 mt-0.5">Vagal tone &amp; stress reset</p>
+                            </div>
+                            <div>
+                                <p class="font-serif text-2xl font-semibold text-forest-800">Craving Relief</p>
+                                <p class="text-xs text-charcoal-800/75 mt-0.5">Breaking compulsive loops</p>
+                            </div>
+                            <div>
+                                <p class="font-serif text-2xl font-semibold text-forest-800">Conscious Diet</p>
+                                <p class="text-xs text-charcoal-800/75 mt-0.5">Metabolic &amp; somatic clarity</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hero Right Photo Frame (Dedicated Space for Portrait/Nature Photo) -->
+                    <div class="lg:col-span-5">
+                        <div class="relative mx-auto max-w-md lg:max-w-none">
+                            <!-- Decorative Earth-Toned Offset Backdrop -->
+                            <div class="absolute -inset-3 rounded-3xl bg-gradient-to-tr from-forest-800/15 via-terracotta-500/15 to-sand-200 -rotate-2"></div>
+                            
+                            <!-- Photo Container -->
+                            <div class="relative rounded-3xl overflow-hidden bg-sand-200 border border-sand-300/80 shadow-xl aspect-[4/5]">
+                                <img 
+                                    src="https://placehold.co/800x1000/2E473B/FAF8F5?text=John+Saylor+%E2%80%A2+Hero+Portrait" 
+                                    alt="John Saylor practicing mindful breathwork outdoors" 
+                                    onerror="this.src='https://placehold.co/800x1000/2E473B/FAF8F5?text=John+Saylor+Portrait'"
+                                    class="w-full h-full object-cover object-center"
+                                >
+                                <!-- Subtle Caption Overlay -->
+                                <div class="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-charcoal-900/75 backdrop-blur-md text-sand-50 border border-sand-50/15">
+                                    <p class="font-serif text-lg italic leading-snug">"When you change how you breathe, you change the chemistry of what you crave."</p>
+                                    <p class="text-[11px] uppercase tracking-widest text-sand-300 mt-1.5">John Saylor &bull; Breathwork &amp; Somatic Practice</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Core Claims & Pillars Section -->
+        <section id="pillars" class="py-20 bg-forest-900 text-sand-50 rounded-t-[2.5rem] sm:rounded-t-[3.5rem]">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center space-y-4">
+                    <span class="text-xs font-semibold uppercase tracking-[0.22em] text-terracotta-500">Core Therapeutic Focus</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-sand-50 leading-tight">
+                        How Intentional Breathwork Resolves Addiction &amp; Supports Weight Loss
+                    </h2>
+                    <p class="text-sand-200/85 text-base sm:text-lg font-light leading-relaxed">
+                        Addictive behaviors and weight struggles rarely begin in the mind alone—they live in a dysregulated nervous system seeking relief. Conscious breathwork directly shifts your physiological state.
+                    </p>
+                </div>
+
+                <!-- 3 Pillars Grid -->
+                <div class="mt-14 grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Pillar 1: Addiction Resolution -->
+                    <div class="p-8 rounded-3xl bg-forest-800/80 border border-sand-50/10 flex flex-col justify-between hover:border-terracotta-500/50 transition-all">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-terracotta-500/20 text-terracotta-500 flex items-center justify-center mb-6">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="font-serif text-2xl font-semibold text-sand-50 mb-3">
+                                Resolving Addiction Patterns
+                            </h3>
+                            <p class="text-sand-200/85 text-sm sm:text-base leading-relaxed font-light">
+                                Cravings thrive on sympathetic overdrive—chronic fight-or-flight tension that demands an external escape. Guided breathwork interrupts compulsive loops, releases stored emotional stress, and trains your body to self-soothe without substances or numbing habits.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sand-50/10 text-xs text-sand-300 font-medium">
+                            Interrupts dopamine-chasing &amp; stress triggers
+                        </div>
+                    </div>
+
+                    <!-- Pillar 2: Sustainable Weight Loss -->
+                    <div class="p-8 rounded-3xl bg-forest-800/80 border border-sand-50/10 flex flex-col justify-between hover:border-terracotta-500/50 transition-all">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-terracotta-500/20 text-terracotta-500 flex items-center justify-center mb-6">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="font-serif text-2xl font-semibold text-sand-50 mb-3">
+                                Supporting Sustainable Weight Loss
+                            </h3>
+                            <p class="text-sand-200/85 text-sm sm:text-base leading-relaxed font-light">
+                                Elevated cortisol locks the body into fat storage and fuels late-night emotional eating. By down-regulating stress hormones, optimizing oxygenation, and restoring parasympathetic digestion, breathwork naturally curbs stress-driven cravings and supports lasting weight loss.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sand-50/10 text-xs text-sand-300 font-medium">
+                            Lowers cortisol &amp; eliminates emotional eating
+                        </div>
+                    </div>
+
+                    <!-- Pillar 3: Mind-Body Awareness -->
+                    <div class="p-8 rounded-3xl bg-forest-800/80 border border-sand-50/10 flex flex-col justify-between hover:border-terracotta-500/50 transition-all">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-terracotta-500/20 text-terracotta-500 flex items-center justify-center mb-6">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="font-serif text-2xl font-semibold text-sand-50 mb-3">
+                                Conscious Health &amp; Nutrition
+                            </h3>
+                            <p class="text-sand-200/85 text-sm sm:text-base leading-relaxed font-light">
+                                When you inhabit your body with clarity, ultra-processed foods and self-sabotaging routines lose their appeal. Breathwork sharpens interoception—your internal compass—making clean nutrition, restorative sleep, and physical vitality effortless choices rather than willpower battles.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sand-50/10 text-xs text-sand-300 font-medium">
+                            Builds effortless discipline &amp; somatic presence
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Responsible Wellness Disclaimer -->
+                <div class="mt-12 p-5 rounded-2xl bg-forest-800/50 border border-sand-50/10 max-w-4xl mx-auto flex items-start space-x-3.5">
+                    <svg class="w-5 h-5 text-sand-300 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <p class="text-xs sm:text-sm text-sand-200/80 leading-relaxed">
+                        <strong class="text-sand-100 font-medium">Wellness Note:</strong> While structured breathwork is a transformative tool that may help resolve addictive patterns and support healthy weight management, somatic coaching is an educational and complementary wellness practice. It is not a substitute for licensed medical treatment, clinical addiction therapy, or psychiatric care. Please consult your healthcare provider regarding medical conditions.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- "My Journey" Personal Narrative Section -->
+        <section id="journey" class="py-20 lg:py-28 bg-sand-50">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                    
+                    <!-- Left Column: Story Header & Pull Quote -->
+                    <div class="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
+                        <span class="text-xs font-semibold uppercase tracking-[0.22em] text-terracotta-600">My Personal Journey</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-charcoal-900 leading-tight">
+                            From Compulsion to Conscious Living
+                        </h2>
+                        <p class="text-base text-charcoal-800/80 leading-relaxed">
+                            Rooted in Watch Hill, Rhode Island, and currently deepening my practice across Italy, my work is born from lived transformation—not theory.
+                        </p>
+
+                        <blockquote class="p-6 rounded-3xl bg-sand-100 border-l-4 border-terracotta-500">
+                            <p class="font-serif text-xl sm:text-2xl italic text-charcoal-900 leading-snug">
+                                "I didn't overcome addiction by fighting myself harder. I overcame it by learning to breathe through the discomfort I used to run from."
+                            </p>
+                            <footer class="mt-3 text-xs uppercase tracking-widest text-forest-800 font-semibold">
+                                &mdash; John Saylor
+                            </footer>
+                        </blockquote>
+                    </div>
+
+                    <!-- Right Column: Detailed Narrative -->
+                    <div class="lg:col-span-7 space-y-6 text-base sm:text-lg text-charcoal-800/90 leading-relaxed font-light">
+                        <p>
+                            For years, I lived trapped in cycles of multiple addictions and unconscious habits. Like many people trying to outrun internal stress and restlessness, I turned to external substances and destructive routines to numb what I didn't know how to feel. Willpower alone always had an expiration date—every time stress spiked, the old cravings returned.
+                        </p>
+                        <p>
+                            Everything changed when I discovered dedicated <strong class="font-medium text-charcoal-900">somatic breathwork</strong>. For the first time, I experienced a direct way to regulate my own nervous system from the inside out. Through consistent breath practice, the chronic agitation driving my addictions began to dissolve. I learned how to sit with intense emotions, release stored tension in the body, and reset my baseline state without needing a crutch.
+                        </p>
+                        <p>
+                            As my nervous system stabilized, a profound ripple effect took over my physical health. <strong class="font-medium text-charcoal-900">Breathwork naturally corrected my relationship with food and my diet.</strong> When you are deeply connected to your body, you stop eating out of anxiety, boredom, or emotional depletion. I became acutely conscious of what fueled my energy versus what dulled my mind—shedding unhealthy weight, adopting clean whole-food nutrition, and treating my body with genuine respect.
+                        </p>
+                        <p>
+                            This awakening led me to make a decisive shift: stepping back from old paths to devote myself fully to somatic study, personal development, and guiding others. Dividing my time between the quiet coastal waters of <strong class="font-medium text-charcoal-900">Watch Hill, Rhode Island</strong> and immersive study and practice in <strong class="font-medium text-charcoal-900">Italy</strong>, I now help clients experience the same freedom—using the breath as an anchor for lasting recovery, physical vitality, and self-mastery.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Dedicated Lifestyle & Practice Photo Gallery (4 Framed Spaces) -->
+        <section id="gallery" class="py-16 sm:py-24 bg-sand-100 border-y border-sand-200/80">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-[0.22em] text-forest-700">Practice &amp; Environment</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal-900 mt-2">
+                            Grounded in Nature &amp; Stillness
+                        </h2>
+                    </div>
+                    <p class="text-sm text-charcoal-800/75 max-w-md">
+                        Moments from coastal Rhode Island mornings, somatic breathwork sessions, and mindful living in Italy.
+                    </p>
+                </div>
+
+                <!-- 4-Photo Responsive Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Photo 1 -->
+                    <figure class="group rounded-3xl overflow-hidden bg-sand-200 border border-sand-300/70 shadow-sm flex flex-col">
+                        <div class="aspect-[4/5] overflow-hidden">
+                            <img 
+                                src="https://placehold.co/600x750/2E473B/FAF8F5?text=Watch+Hill+Coast+Morning+Breath" 
+                                alt="Morning breathwork along the coast of Watch Hill, Rhode Island"
+                                onerror="this.src='https://placehold.co/600x750/2E473B/FAF8F5?text=Photo+1:+Coastal+Practice'"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            >
+                        </div>
+                        <figcaption class="p-4 bg-sand-50 flex-1">
+                            <p class="font-serif text-lg font-semibold text-charcoal-900">Watch Hill Mornings</p>
+                            <p class="text-xs text-charcoal-800/75 mt-1">Cold ocean air &amp; sunrise nervous system regulation.</p>
+                        </figcaption>
+                    </figure>
+
+                    <!-- Photo 2 -->
+                    <figure class="group rounded-3xl overflow-hidden bg-sand-200 border border-sand-300/70 shadow-sm flex flex-col">
+                        <div class="aspect-[4/5] overflow-hidden">
+                            <img 
+                                src="https://placehold.co/600x750/A8563A/FAF8F5?text=1-on-1+Somatic+Session" 
+                                alt="Guided somatic breathwork coaching session"
+                                onerror="this.src='https://placehold.co/600x750/A8563A/FAF8F5?text=Photo+2:+Somatic+Session'"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            >
+                        </div>
+                        <figcaption class="p-4 bg-sand-50 flex-1">
+                            <p class="font-serif text-lg font-semibold text-charcoal-900">Somatic Breathwork</p>
+                            <p class="text-xs text-charcoal-800/75 mt-1">Deep conscious connected breathing to release stored tension.</p>
+                        </figcaption>
+                    </figure>
+
+                    <!-- Photo 3 -->
+                    <figure class="group rounded-3xl overflow-hidden bg-sand-200 border border-sand-300/70 shadow-sm flex flex-col">
+                        <div class="aspect-[4/5] overflow-hidden">
+                            <img 
+                                src="https://placehold.co/600x750/22362C/FAF8F5?text=Italy+Study+%26+Immersion" 
+                                alt="Somatic practice and slow living in Italy"
+                                onerror="this.src='https://placehold.co/600x750/22362C/FAF8F5?text=Photo+3:+Italy+Immersion'"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            >
+                        </div>
+                        <figcaption class="p-4 bg-sand-50 flex-1">
+                            <p class="font-serif text-lg font-semibold text-charcoal-900">Practice in Italy</p>
+                            <p class="text-xs text-charcoal-800/75 mt-1">Slow living, whole nutrition, and international somatic immersion.</p>
+                        </figcaption>
+                    </figure>
+
+                    <!-- Photo 4 -->
+                    <figure class="group rounded-3xl overflow-hidden bg-sand-200 border border-sand-300/70 shadow-sm flex flex-col">
+                        <div class="aspect-[4/5] overflow-hidden">
+                            <img 
+                                src="https://placehold.co/600x750/8B432B/FAF8F5?text=Nature+Grounding+%26+Vitality" 
+                                alt="Outdoor nature grounding and mindful health"
+                                onerror="this.src='https://placehold.co/600x750/8B432B/FAF8F5?text=Photo+4:+Nature+Grounding'"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            >
+                        </div>
+                        <figcaption class="p-4 bg-sand-50 flex-1">
+                            <p class="font-serif text-lg font-semibold text-charcoal-900">Conscious Vitality</p>
+                            <p class="text-xs text-charcoal-800/75 mt-1">Rebuilding physical strength, clean diet, and mental clarity.</p>
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- "How We Work Together" Offerings Section -->
+        <section id="offerings" class="py-20 lg:py-28 bg-sand-50">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center space-y-4">
+                    <span class="text-xs font-semibold uppercase tracking-[0.22em] text-terracotta-600">Coaching Pathways</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-charcoal-900">
+                        How We Work Together
+                    </h2>
+                    <p class="text-base sm:text-lg text-charcoal-800/80 font-light">
+                        Available privately online worldwide or in-person by arrangement in Watch Hill, RI and Italy. Every program is tailored to your nervous system and personal goals.
+                    </p>
+                </div>
+
+                <div class="mt-14 grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Offering 1 -->
+                    <div class="rounded-3xl bg-sand-100 border border-sand-200 p-8 flex flex-col justify-between shadow-sm hover:shadow-md transition-all">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-forest-800/10 text-forest-800 text-xs font-semibold uppercase tracking-wider mb-5">
+                                Foundational Session
+                            </span>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal-900 mb-3">
+                                1-on-1 Somatic Breathwork
+                            </h3>
+                            <p class="text-sm sm:text-base text-charcoal-800/85 leading-relaxed font-light mb-6">
+                                A deeply guided 75-minute private session designed to release stored emotional tension, calm chronic fight-or-flight activation, and restore immediate clarity.
+                            </p>
+                            <ul class="space-y-3 text-sm text-charcoal-800 mb-8">
+                                <li class="flex items-start space-x-2.5">
+                                    <span class="text-terracotta-600 font-bold">&check;</span>
+                                    <span>Personalized breath pattern assessment</span>
+                                </li>
+                                <li class="flex items-start space-x-2.5">
+                                    <span class="text-terracotta-600 font-bold">&check;</span>
+                                    <span>Guided conscious connected breathwork journey</span>
+                                </li>
+                                <li class="flex items-start space-x-2.5">
+                                    <span class="text-terracotta-600 font-bold">&check;</span>
+                                    <span>Custom 10-minute daily regulation protocol</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <a href="#contact" data-program="1-on-1 Somatic Breathwork" class="select-program-btn block w-full py-3.5 px-6 rounded-full border-2 border-forest-800 text-forest-800 font-medium text-center hover:bg-forest-800 hover:text-sand-50 transition-colors">
+                            Inquire About 1-on-1 Sessions
+                        </a>
+                    </div>
+
+                    <!-- Offering 2 (Featured) -->
+                    <div class="rounded-3xl bg-forest-800 text-sand-50 border-2 border-terracotta-500 p-8 flex flex-col justify-between shadow-xl relative">
+                        <div class="absolute -top-3.5 right-8 px-3.5 py-1 rounded-full bg-terracotta-500 text-sand-50 text-xs font-semibold uppercase tracking-wider shadow">
+                            Most Transformative
+                        </div>
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-sand-50/10 text-sand-200 text-xs font-semibold uppercase tracking-wider mb-5">
+                                8-Week Deep Reset
+                            </span>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-sand-50 mb-3">
+                                Nervous System &amp; Craving Regulation
+                            </h3>
+                            <p class="text-sm sm:text-base text-sand-200/90 leading-relaxed font-light mb-6">
+                                A structured container for individuals ready to break free from addictive loops, compulsive behaviors, and stress-induced relapses through somatic mastery.
+                            </p>
+                            <ul class="space-y-3 text-sm text-sand-100 mb-8">
+                                <li class="flex items-start space-x-2.5">
+                                    <span class="text-terracotta-500 font-bold">&check;</span>
+                                    <span>Weekly 1-on-1 breathwork &amp; somatic coaching</span>
+                                </li>
+                                <li class="flex items-start space-x-2.5">
+                                    <span class="text-terracotta-500 font-bold">&check;</span>
+                                    <span>Real-time craving &amp; trigger interruption tools</span>
+                                </li>
+                                <li class="flex items-start space-x-2.5">
+                                    <span class="text-terracotta-500 font-bold">&check;</span>
+                                    <span>Direct voice-note accountability between sessions</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <a href="#contact" data-program="Nervous System & Craving Regulation (8-Week)" class="select-program-btn block w-full py-3.5 px-6 rounded-full bg-terracotta-500 text-sand-50 font-medium text-center hover:bg-terracotta-600 transition-colors shadow-md">
+                            Apply for the 8-Week Reset
+                        </a>
+                    </div>
+
+                    <!-- Offering 3 -->
+                    <div class="rounded-3xl bg-sand-100 border border-sand-200 p-8 flex flex-col justify-between shadow-sm hover:shadow-md transition-all">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-forest-800/10 text-forest-800 text-xs font-semibold uppercase tracking-wider mb-5">
+                                Holistic Lifestyle
+                            </span>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal-900 mb-3">
+                                Mindful Nutrition &amp; Habit Alignment
+                            </h3>
+                            <p class="text-sm sm:text-base text-charcoal-800/85 leading-relaxed font-light mb-6">
+                                Combine metabolic breathwork with conscious eating habits to eliminate emotional eating, lower stress cortisol, and achieve sustainable weight loss.
+                            </p>
+                            <ul class="space-y-3 text-sm text-charcoal-800 mb-8">
+                                <li class="flex items-start space-x-2.5">
+                                    <span class="text-terracotta-600 font-bold">&check;</span>
+                                    <span>Pre-meal &amp; evening parasympathetic breath rituals</span>
+                                </li>
+                                <li class="flex items-start space-x-2.5">
+                                    <span class="text-terracotta-600 font-bold">&check;</span>
+                                    <span>Whole-food nutrition &amp; conscious eating audit</span>
+                                </li>
+                                <li class="flex items-start space-x-2.5">
+                                    <span class="text-terracotta-600 font-bold">&check;</span>
+                                    <span>Sustainable daily movement &amp; sleep rhythms</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <a href="#contact" data-program="Mindful Nutrition & Habit Alignment" class="select-program-btn block w-full py-3.5 px-6 rounded-full border-2 border-forest-800 text-forest-800 font-medium text-center hover:bg-forest-800 hover:text-sand-50 transition-colors">
+                            Start Your Health Alignment
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Contact / Book a Discovery Call Section -->
+        <section id="contact" class="py-20 bg-sand-200/60 border-t border-sand-300/60">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="rounded-[2.5rem] bg-sand-50 border border-sand-200 shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+                    
+                    <!-- Left Info Panel -->
+                    <div class="lg:col-span-5 bg-forest-800 text-sand-50 p-8 sm:p-10 flex flex-col justify-between">
+                        <div class="space-y-5">
+                            <span class="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta-500">Begin the Conversation</span>
+                            <h2 class="font-serif text-3xl sm:text-4xl font-semibold leading-tight">
+                                Book a Free 20-Minute Discovery Call
+                            </h2>
+                            <p class="text-sm sm:text-base text-sand-200/85 font-light leading-relaxed">
+                                Whether you are looking to break free from addictive patterns, lose stress-driven weight, or reconnect with your health, let's talk about where you are and how breathwork can support you.
+                            </p>
+                        </div>
+
+                        <div class="mt-10 pt-8 border-t border-sand-50/15 space-y-4 text-sm">
+                            <div class="flex items-center space-x-3">
+                                <span class="w-8 h-8 rounded-full bg-sand-50/10 flex items-center justify-center text-terracotta-500">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                </span>
+                                <span>Watch Hill, Rhode Island &amp; Italy</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <span class="w-8 h-8 rounded-full bg-sand-50/10 flex items-center justify-center text-terracotta-500">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
+                                </span>
+                                <span>Virtual Zoom Sessions (US &amp; EU Timezones)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Interactive Form -->
+                    <div class="lg:col-span-7 p-8 sm:p-10">
+                        <form id="discovery-form" novalidate class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="full-name" class="block text-xs font-semibold uppercase tracking-wider text-charcoal-800 mb-2">Your Name *</label>
+                                    <input type="text" id="full-name" name="name" required placeholder="Alex Morgan"
+                                        class="w-full px-4 py-3 rounded-xl bg-sand-100 border border-sand-300 text-charcoal-900 placeholder-charcoal-800/40 focus:outline-none focus:ring-2 focus:ring-forest-700 focus:border-transparent transition">
+                                    <p id="error-name" class="hidden text-xs text-terracotta-700 mt-1.5 font-medium">Please enter your name.</p>
+                                </div>
+
+                                <div>
+                                    <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-charcoal-800 mb-2">Email Address *</label>
+                                    <input type="email" id="email" name="email" required placeholder="alex@example.com"
+                                        class="w-full px-4 py-3 rounded-xl bg-sand-100 border border-sand-300 text-charcoal-900 placeholder-charcoal-800/40 focus:outline-none focus:ring-2 focus:ring-forest-700 focus:border-transparent transition">
+                                    <p id="error-email" class="hidden text-xs text-terracotta-700 mt-1.5 font-medium">Please enter a valid email address.</p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="program-select" class="block text-xs font-semibold uppercase tracking-wider text-charcoal-800 mb-2">Area of Focus</label>
+                                    <select id="program-select" name="program"
+                                        class="w-full px-4 py-3 rounded-xl bg-sand-100 border border-sand-300 text-charcoal-900 focus:outline-none focus:ring-2 focus:ring-forest-700 focus:border-transparent transition">
+                                        <option value="General Discovery Call">General Discovery Call</option>
+                                        <option value="1-on-1 Somatic Breathwork">1-on-1 Somatic Breathwork</option>
+                                        <option value="Nervous System & Craving Regulation (8-Week)">Nervous System &amp; Craving Regulation</option>
+                                        <option value="Mindful Nutrition & Habit Alignment">Mindful Nutrition &amp; Weight Loss</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="timezone" class="block text-xs font-semibold uppercase tracking-wider text-charcoal-800 mb-2">Preferred Timeframe</label>
+                                    <select id="timezone" name="timeframe"
+                                        class="w-full px-4 py-3 rounded-xl bg-sand-100 border border-sand-300 text-charcoal-900 focus:outline-none focus:ring-2 focus:ring-forest-700 focus:border-transparent transition">
+                                        <option value="Morning (EST / Afternoon CET)">Morning (US East) / Afternoon (Europe)</option>
+                                        <option value="Afternoon (EST / Evening CET)">Afternoon (US East) / Evening (Europe)</option>
+                                        <option value="Flexible">Flexible — Send Available Times</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-xs font-semibold uppercase tracking-wider text-charcoal-800 mb-2">What are you hoping to shift or overcome? *</label>
+                                <textarea id="message" name="message" rows="4" required placeholder="Share a bit about your goals—whether overcoming cravings, reducing stress, improving diet, or building a daily breathwork practice..."
+                                    class="w-full px-4 py-3 rounded-xl bg-sand-100 border border-sand-300 text-charcoal-900 placeholder-charcoal-800/40 focus:outline-none focus:ring-2 focus:ring-forest-700 focus:border-transparent transition"></textarea>
+                                <p id="error-message" class="hidden text-xs text-terracotta-700 mt-1.5 font-medium">Please share a brief note about what you would like to focus on.</p>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 px-6 rounded-full bg-forest-800 text-sand-50 font-medium text-base hover:bg-forest-700 transition-all shadow-md hover:shadow-lg cursor-pointer">
+                                Request Discovery Call
+                            </button>
+                        </form>
+
+                        <!-- Interactive Confirmation Feedback Box (Hidden until valid submission) -->
+                        <div id="form-confirmation" class="hidden py-8 text-center space-y-4">
+                            <div class="w-16 h-16 rounded-full bg-forest-800 text-sand-50 flex items-center justify-center mx-auto shadow-md">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <h3 class="font-serif text-3xl font-semibold text-charcoal-900">Thank You, <span id="confirm-name">Friend</span></h3>
+                            <p class="text-sm sm:text-base text-charcoal-800/85 max-w-md mx-auto leading-relaxed">
+                                Your request for a <strong id="confirm-program" class="font-medium text-charcoal-900">Discovery Call</strong> has been received. John will review your note and reach out to <strong id="confirm-email" class="font-medium text-charcoal-900">your email</strong> within 24 hours with scheduling options.
+                            </p>
+                            <div class="pt-4">
+                                <button id="reset-form-btn" type="button" class="px-6 py-2.5 rounded-full bg-sand-200 text-charcoal-900 text-sm font-medium hover:bg-sand-300 transition">
+                                    Send Another Message
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-charcoal-900 text-sand-200 py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-center md:text-left">
+                <p class="font-serif text-2xl font-semibold text-sand-50">John Saylor</p>
+                <p class="text-xs uppercase tracking-[0.2em] text-sand-300/75 mt-1">Somatic Breathwork &amp; Conscious Health &bull; Watch Hill, RI &amp; Italy</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-6 text-sm text-sand-300">
+                <a href="#pillars" class="hover:text-sand-50 transition">Core Focus</a>
+                <a href="#journey" class="hover:text-sand-50 transition">My Journey</a>
+                <a href="#gallery" class="hover:text-sand-50 transition">Spaces</a>
+                <a href="#offerings" class="hover:text-sand-50 transition">Offerings</a>
+                <a href="#contact" class="hover:text-sand-50 transition">Contact</a>
+            </div>
+
+            <p class="text-xs text-sand-300/60">
+                &copy; <span id="current-year"></span> John Saylor. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Interactive JavaScript -->
     <script>
-        function openTab(evt, tabName) {
-            var i, tabcontent, tablinks;
-            
-            tabcontent = document.getElementsByClassName("tab-content");
-            for (i = 0; i < tabcontent.length; i++) {
-                tabcontent[i].classList.remove("active");
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set dynamic copyright year
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // Mobile menu toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // Pre-select program in Contact form when clicking offering CTAs
+            const programSelect = document.getElementById('program-select');
+            const selectProgramBtns = document.querySelectorAll('.select-program-btn');
+
+            selectProgramBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const selectedProgram = btn.getAttribute('data-program');
+                    if (selectedProgram && programSelect) {
+                        programSelect.value = selectedProgram;
+                    }
+                });
+            });
+
+            // Discovery Call Form Validation & Confirmation Feedback
+            const form = document.getElementById('discovery-form');
+            const confirmationBox = document.getElementById('form-confirmation');
+            const resetFormBtn = document.getElementById('reset-form-btn');
+
+            const nameInput = document.getElementById('full-name');
+            const emailInput = document.getElementById('email');
+            const messageInput = document.getElementById('message');
+
+            const errorName = document.getElementById('error-name');
+            const errorEmail = document.getElementById('error-email');
+            const errorMessage = document.getElementById('error-message');
+
+            function isValidEmail(email) {
+                return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
             }
-            
-            tablinks = document.getElementsByClassName("tab-button");
-            for (i = 0; i < tablinks.length; i++) {
-                tablinks[i].classList.remove("active");
-            }
-            
-            document.getElementById(tabName).classList.add("active");
-            evt.currentTarget.classList.add("active");
-        }
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                let isValid = true;
+
+                // Validate Name
+                if (!nameInput.value.trim()) {
+                    errorName.classList.remove('hidden');
+                    nameInput.classList.add('border-terracotta-600');
+                    isValid = false;
+                } else {
+                    errorName.classList.add('hidden');
+                    nameInput.classList.remove('border-terracotta-600');
+                }
+
+                // Validate Email
+                if (!isValidEmail(emailInput.value.trim())) {
+                    errorEmail.classList.remove('hidden');
+                    emailInput.classList.add('border-terracotta-600');
+                    isValid = false;
+                } else {
+                    errorEmail.classList.add('hidden');
+                    emailInput.classList.remove('border-terracotta-600');
+                }
+
+                // Validate Message
+                if (!messageInput.value.trim()) {
+                    errorMessage.classList.remove('hidden');
+                    messageInput.classList.add('border-terracotta-600');
+                    isValid = false;
+                } else {
+                    errorMessage.classList.add('hidden');
+                    messageInput.classList.remove('border-terracotta-600');
+                }
+
+                if (isValid) {
+                    // Populate confirmation feedback
+                    document.getElementById('confirm-name').textContent = nameInput.value.trim();
+                    document.getElementById('confirm-program').textContent = programSelect.value;
+                    document.getElementById('confirm-email').textContent = emailInput.value.trim();
+
+                    // Toggle visibility smoothly
+                    form.classList.add('hidden');
+                    confirmationBox.classList.remove('hidden');
+                }
+            });
+
+            // Reset form to send another inquiry
+            resetFormBtn.addEventListener('click', () => {
+                form.reset();
+                confirmationBox.classList.add('hidden');
+                form.classList.remove('hidden');
+            });
+        });
     </script>
 </body>
 </html>
